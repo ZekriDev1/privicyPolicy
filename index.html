@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Politique de confidentialité de Bricoul.">
+  <title>Politique de confidentialité — Bricoul</title>
+  <style>
+    :root {
+      --orange: #F47735;
+      --green: #183D35;
+      --cream: #FFF8F0;
+      --ink: #202824;
+      --muted: #68736d;
+      --line: #e9e5df;
+      --surface: #ffffff;
+      --soft-green: #edf4ef;
+      --shadow: 0 18px 55px rgba(24, 61, 53, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green); text-underline-offset: 3px; }
+    .topbar {
+      background: var(--green);
+      color: #fff;
+      padding: 14px 22px;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+    .topbar-inner, .container { width: min(920px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--green); text-decoration: none; font-weight: 850;
+      font-size: 25px; letter-spacing: -.06em;
+    }
+    .brand-mark {
+      width: 31px; height: 31px; display: inline-grid; place-items: center;
+      border-radius: 9px; background: var(--orange); color: white; font-size: 17px;
+      letter-spacing: 0;
+    }
+    header.hero { padding: 48px 0 30px; }
+    .hero-card {
+      background: var(--surface); border: 1px solid rgba(24,61,53,.06);
+      border-radius: 28px; padding: clamp(25px, 6vw, 54px);
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .hero-card:after {
+      content: ""; position: absolute; width: 190px; height: 190px;
+      border-radius: 50%; background: #ffeadc; right: -75px; top: -85px;
+    }
+    .eyebrow {
+      color: var(--orange); font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .13em;
+    }
+    h1 {
+      margin: 12px 0 12px; color: var(--green);
+      font-size: clamp(34px, 7vw, 54px); line-height: 1.06; letter-spacing: -.055em;
+      max-width: 650px;
+    }
+    .intro { max-width: 680px; color: var(--muted); font-size: 17px; margin: 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .pill {
+      border-radius: 999px; background: var(--soft-green); color: var(--green);
+      padding: 7px 12px; font-size: 12px; font-weight: 700;
+    }
+    .layout { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 28px; align-items: start; padding: 8px 0 70px; }
+    nav.contents {
+      position: sticky; top: 20px; background: rgba(255,255,255,.78);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+    }
+    nav.contents strong { display: block; color: var(--green); margin: 0 0 10px; font-size: 13px; }
+    nav.contents a {
+      display: block; padding: 6px 0; color: var(--muted); text-decoration: none;
+      font-size: 12px; line-height: 1.45;
+    }
+    nav.contents a:hover { color: var(--orange); }
+    main { min-width: 0; }
+    .section {
+      background: var(--surface); border: 1px solid rgba(24,61,53,.06);
+      border-radius: 20px; padding: clamp(21px, 4vw, 32px);
+      margin-bottom: 15px; box-shadow: 0 8px 28px rgba(24,61,53,.035);
+      scroll-margin-top: 20px;
+    }
+    h2 { color: var(--green); font-size: 21px; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 13px; }
+    h3 { color: var(--green); font-size: 15px; margin: 22px 0 6px; }
+    p { margin: 9px 0; }
+    ul { padding-left: 21px; margin: 9px 0; }
+    li { margin: 5px 0; }
+    .notice {
+      border-left: 4px solid var(--orange); background: #fff5ed;
+      border-radius: 0 12px 12px 0; padding: 13px 16px; margin: 16px 0;
+      color: #594638; font-size: 13px;
+    }
+    .placeholder {
+      display: inline-block; background: #fff0e5; color: #994b20;
+      border: 1px dashed #efa77e; border-radius: 5px; padding: 1px 6px;
+      font-weight: 700;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; font-size: 13px; }
+    th, td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--green); background: #f4f7f4; font-weight: 750; }
+    .contact-card {
+      background: var(--green); color: #fff; border-radius: 20px;
+      padding: 25px; margin-top: 16px;
+    }
+    .contact-card h2 { color: #fff; }
+    .contact-card a { color: #ffd1b6; }
+    footer { color: var(--muted); font-size: 12px; padding: 0 0 35px; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; gap: 15px; }
+      nav.contents { position: static; }
+      nav.contents div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+      header.hero { padding-top: 25px; }
+      .topbar-inner { width: min(100% - 28px, 920px); }
+      .container { width: min(100% - 28px, 920px); }
+    }
+    @media print {
+      body { background: white; }
+      .topbar, nav.contents { display: none; }
+      .layout { display: block; }
+      .hero-card, .section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>BRICOUL · CONFIDENTIALITÉ</span>
+      <span>Dernière mise à jour : <strong>1 décembre 2026</strong></span>
+    </div>
+  </div>
+
+  <header class="hero container">
+    <div class="hero-card">
+      <a class="brand" href="#" aria-label="Bricoul">
+        <img class="brand-mark" src="assets/logo.png" alt="Logo Bricoul">
+      </a>
+      <div class="eyebrow" style="margin-top:30px">Votre confiance compte</div>
+      <h1>Politique de confidentialité</h1>
+      <p class="intro">
+        Cette politique explique comment Bricoul collecte, utilise, partage et protège
+        les informations personnelles lorsque vous utilisez notre application et nos services
+        de mise en relation avec des professionnels.
+      </p>
+      <div class="meta">
+        <span class="pill">Clients & professionnels</span>
+        <span class="pill">Maroc</span>
+        <span class="pill">Application mobile</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container layout">
+    <nav class="contents" aria-label="Sommaire">
+      <strong>Dans cette politique</strong>
+      <div>
+        <a href="#responsable">1. Responsable</a>
+        <a href="#donnees">2. Données collectées</a>
+        <a href="#utilisation">3. Utilisation</a>
+        <a href="#partage">4. Partage</a>
+        <a href="#firebase">5. Firebase & connexions</a>
+        <a href="#localisation">6. Localisation & photos</a>
+        <a href="#conservation">7. Conservation</a>
+        <a href="#securite">8. Sécurité</a>
+        <a href="#droits">9. Vos droits</a>
+        <a href="#mineurs">10. Mineurs</a>
+        <a href="#modifications">11. Modifications</a>
+        <a href="#contact">12. Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section" id="responsable">
+        <h2>1. Qui est responsable de vos données ?</h2>
+        <p>
+          Le responsable du traitement des données est l'exploitant de l'application Bricoul :
+        </p>
+        <ul>
+          <li><strong>Nom légal</strong> <span class="placeholder">Bricoul</span></li>
+          <li><strong>Pays :</strong> Maroc</li>
+          <li><strong>Email confidentialité :</strong> <span class="placeholder">ma.zekri@hotmail.com</span></li>
+        </ul>
+        <div class="notice">
+          Avant publication, remplacez chaque champ orange par les informations exactes de
+          l'entité qui exploite Bricoul. Ne publiez pas cette politique avec des coordonnées fictives.
+        </div>
+      </section>
+
+      <section class="section" id="donnees">
+        <h2>2. Quelles données pouvons-nous collecter ?</h2>
+        <p>Les données réellement collectées dépendent des fonctions que vous utilisez et des autorisations que vous accordez.</p>
+        <h3>Informations de compte</h3>
+        <ul>
+          <li>Nom, prénom, adresse e-mail et numéro de téléphone, si vous les fournissez.</li>
+          <li>Photo de profil et type de compte (client ou professionnel), si ces fonctions sont activées.</li>
+          <li>Identifiant de compte et informations nécessaires à la connexion.</li>
+        </ul>
+        <h3>Demandes de services et devis</h3>
+        <ul>
+          <li>Catégorie du service demandé (par exemple plomberie, électricité, peinture ou réparation).</li>
+          <li>Description du problème, informations utiles à l'intervention et échanges liés à la demande.</li>
+          <li>Photos ou pièces jointes que vous choisissez d'envoyer.</li>
+          <li>Devis, prix proposés, statut de la demande, avis et évaluations, lorsque ces fonctions sont utilisées.</li>
+        </ul>
+        <h3>Informations techniques</h3>
+        <ul>
+          <li>Type d'appareil, système d'exploitation, version de l'application et journaux techniques.</li>
+          <li>Données nécessaires à la sécurité, au diagnostic des erreurs et au fonctionnement du service.</li>
+        </ul>
+        <h3>Informations de localisation</h3>
+        <p>
+          Si une fonction de Bricoul nécessite votre position et que vous autorisez l'accès,
+          l'application peut traiter votre position ou une adresse que vous saisissez afin
+          d'organiser une intervention ou de mettre en relation un client et un professionnel.
+          Vous pouvez gérer l'autorisation dans les paramètres de votre appareil.
+        </p>
+        <div class="notice">
+          Ne conservez cette section que si l'application collecte effectivement ces catégories.
+          Si une donnée n'est pas collectée, supprimez-la de cette politique.
+        </div>
+      </section>
+
+      <section class="section" id="utilisation">
+        <h2>3. Pourquoi utilisons-nous vos données ?</h2>
+        <ul>
+          <li>Créer et gérer votre compte Bricoul et vous authentifier.</li>
+          <li>Publier et traiter les demandes de services.</li>
+          <li>Permettre aux professionnels concernés de consulter une demande et de proposer un devis.</li>
+          <li>Vous permettre de comparer les offres et de contacter le professionnel choisi.</li>
+          <li>Gérer les profils professionnels, les avis et la qualité de la plateforme.</li>
+          <li>Assurer la sécurité, prévenir les abus et résoudre les problèmes techniques.</li>
+          <li>Répondre à vos demandes d'assistance et respecter les obligations légales applicables.</li>
+        </ul>
+        <p>
+          Bricoul ne doit utiliser les données que pour des finalités déterminées, explicites
+          et légitimes, et dans la mesure nécessaire à ces finalités.
+        </p>
+      </section>
+
+      <section class="section" id="partage">
+        <h2>4. Avec qui partageons-nous vos données ?</h2>
+        <p>Nous pouvons partager certaines informations uniquement lorsque cela est nécessaire :</p>
+        <ul>
+          <li><strong>Avec les professionnels :</strong> les détails nécessaires pour évaluer et répondre à une demande de service. Évitez d'exposer publiquement vos coordonnées personnelles.</li>
+          <li><strong>Avec les clients :</strong> les informations du profil professionnel, les devis et les éléments utiles à la décision, selon les fonctions de l'application.</li>
+          <li><strong>Avec nos prestataires techniques :</strong> hébergement, authentification, stockage de fichiers, notifications et diagnostic technique, si ces services sont utilisés.</li>
+          <li><strong>Avec les autorités :</strong> lorsque la loi ou une décision légalement contraignante l'exige.</li>
+        </ul>
+        <p>Nous ne vendons pas vos données personnelles.</p>
+      </section>
+
+      <section class="section" id="firebase">
+        <h2>5. Firebase, Google Sign-In et Apple Sign-In</h2>
+        <p>
+          Bricoul prévoit d'utiliser Firebase Authentication pour gérer les connexions,
+          notamment par e-mail et, si activé, via Google Sign-In ou Apple Sign-In.
+          Lorsque vous choisissez un fournisseur de connexion, celui-ci traite les données
+          nécessaires à l'authentification selon ses propres conditions et politiques.
+        </p>
+        <ul>
+          <li>Firebase Authentication peut traiter des identifiants de connexion, adresses e-mail, numéros de téléphone, adresses IP et informations techniques de connexion.</li>
+          <li>Google ou Apple peut nous transmettre les informations de compte que vous autorisez, par exemple un identifiant fournisseur, votre nom ou votre adresse e-mail.</li>
+          <li>Nous ne recevons pas votre mot de passe Google ou Apple.</li>
+        </ul>
+        <p>
+          Firebase est un service de Google. Selon les produits Firebase activés, des données
+          peuvent être traitées sur des infrastructures situées dans différents pays, y compris
+          aux États-Unis. Consultez les informations de confidentialité de
+          <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a>,
+          de <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>
+          et d'<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a>.
+        </p>
+        <div class="notice">
+          Vérifiez les produits Firebase réellement activés dans votre projet (Authentication,
+          Firestore, Storage, Analytics, Crashlytics, Cloud Messaging, etc.). Cette politique
+          ne signifie pas que tous ces produits sont utilisés.
+        </div>
+      </section>
+
+      <section class="section" id="localisation">
+        <h2>6. Localisation, appareil photo et fichiers</h2>
+        <p>
+          Certaines fonctions peuvent demander l'accès à la localisation, à l'appareil photo
+          ou à la galerie, par exemple pour indiquer le lieu d'une intervention ou joindre
+          une photo à une demande. Ces accès doivent être demandés au moment où la fonction
+          en a besoin. Vous pouvez les refuser ou les désactiver dans les paramètres de votre appareil ;
+          certaines fonctions peuvent alors ne pas être disponibles.
+        </p>
+        <p>
+          Les photos et fichiers que vous envoyez peuvent être visibles par les personnes
+          auxquelles la demande ou le profil est destiné. Évitez d'inclure des documents
+          sensibles ou des personnes qui n'ont pas donné leur accord.
+        </p>
+      </section>
+
+      <section class="section" id="conservation">
+        <h2>7. Combien de temps conservons-nous vos données ?</h2>
+        <p>
+          Nous conservons les données uniquement pendant la durée nécessaire aux finalités
+          décrites dans cette politique, à la gestion de votre compte, au suivi des demandes
+          et au respect des obligations légales applicables.
+        </p>
+        <p>
+          Les durées exactes doivent être définies par Bricoul selon les catégories de données
+          et les obligations applicables. Lorsqu'une donnée n'est plus nécessaire, elle est
+          supprimée ou rendue non identifiante, sous réserve des obligations légales et des
+          sauvegardes techniques temporaires.
+        </p>
+      </section>
+
+      <section class="section" id="securite">
+        <h2>8. Comment protégeons-nous vos données ?</h2>
+        <p>
+          Nous mettons en place des mesures techniques et organisationnelles adaptées pour
+          protéger les données contre l'accès non autorisé, la perte, l'altération ou la
+          divulgation. Aucun système de transmission ou de stockage ne peut toutefois
+          garantir une sécurité absolue.
+        </p>
+        <p>
+          L'accès aux données doit être limité aux personnes et prestataires qui en ont besoin
+          pour fournir et sécuriser le service.
+        </p>
+      </section>
+
+      <section class="section" id="droits">
+        <h2>9. Vos droits et la suppression de votre compte</h2>
+        <p>
+          Selon la législation applicable, notamment la loi marocaine n° 09-08, vous pouvez
+          notamment demander l'accès à vos données, leur rectification ou leur mise à jour,
+          et vous opposer à certains traitements dans les conditions prévues par la loi.
+        </p>
+        <p>
+          Pour exercer vos droits ou demander la suppression de votre compte, contactez-nous
+          à l'adresse indiquée dans la section « Contact ». Nous pouvons vous demander des
+          informations raisonnables pour vérifier votre identité.
+        </p>
+        <p>
+          La suppression du compte entraîne la suppression ou l'anonymisation des données
+          associées dans la mesure du possible, sous réserve des données que nous devons
+          conserver pour respecter la loi, traiter un litige, prévenir la fraude ou assurer
+          la sécurité du service.
+        </p>
+        <p>
+          Vous pouvez également consulter la
+          <a href="https://www.cndp.ma/" target="_blank" rel="noopener">Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP)</a>
+          pour obtenir des informations sur vos droits.
+        </p>
+      </section>
+
+      <section class="section" id="mineurs">
+        <h2>10. Protection des mineurs</h2>
+        <p>
+          Bricoul n'est pas destiné aux personnes qui ne sont pas légalement en mesure de
+          conclure les actes nécessaires à l'utilisation du service. Si vous pensez qu'un
+          mineur nous a transmis des données sans autorisation appropriée, contactez-nous
+          afin que nous puissions examiner la demande.
+        </p>
+      </section>
+
+      <section class="section" id="modifications">
+        <h2>11. Modifications de cette politique</h2>
+        <p>
+          Nous pouvons mettre à jour cette politique pour refléter l'évolution de Bricoul,
+          de ses fonctionnalités ou des exigences légales. La date de mise à jour affichée
+          en haut de cette page indique la version en vigueur. En cas de changement important,
+          nous chercherons à vous en informer par un moyen approprié.
+        </p>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>12. Nous contacter</h2>
+        <p>Pour toute question concernant cette politique ou vos données personnelles :</p>
+        <div class="contact-card">
+          <h2>Parlons confidentialité.</h2>
+          <p><strong>Bricoul</strong></p>
+          <p>Email : <a href="mailto:ma.zekri@hotmail.com">ma.zekri@hotmail.com</a></p>
+          <p>Adresse : <span class="placeholder">À COMPLÉTER — adresse professionnelle</span></p>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Cette page est un modèle de politique de confidentialité à personnaliser.
+          Elle ne constitue pas un avis juridique et ne garantit pas à elle seule la conformité
+          de l'application. Vérifiez les traitements réellement activés, les prestataires,
+          les transferts internationaux et les formalités CNDP avant publication.
+        </p>
+        <p>© 2026 Bricoul. Tous droits réservés.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
