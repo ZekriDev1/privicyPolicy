@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f7">
+  <meta name="description" content="Demandez la suppression de votre compte Bricoul et des données associées.">
+  <title>Supprimer mon compte — Bricoul</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #183D35;
+      --orange: #F47735;
+      --ink: #17211d;
+      --muted: #68736d;
+      --line: #e6e9e6;
+      --canvas: #f7f8f7;
+      --surface: #ffffff;
+      --soft: #f1f5f2;
+      --danger: #b42318;
+      --danger-soft: #fff4f2;
+      --radius: 18px;
+      --shadow: 0 12px 36px rgba(18, 35, 28, .055);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.55;
+    }
+    button, input, textarea { font: inherit; }
+    a { color: inherit; }
+    .shell { width: min(100% - 40px, 1040px); margin: 0 auto; }
+    .top {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; text-decoration: none; }
+    .brand img { display: block; width: auto; height: 34px; max-width: 160px; object-fit: contain; }
+    .top-link {
+      color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: color .18s ease;
+    }
+    .top-link:hover { color: var(--green); }
+    main { padding: 62px 0 82px; }
+    .intro { max-width: 680px; margin: 0 auto 34px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .eyebrow-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    h1 {
+      margin: 14px 0 12px; font-size: clamp(34px, 5vw, 48px);
+      letter-spacing: -.055em; line-height: 1.06; font-weight: 720;
+    }
+    .intro p { margin: 0; color: var(--muted); font-size: 16px; }
+    .content {
+      display: grid; grid-template-columns: minmax(0, 1fr) 310px;
+      align-items: start; gap: 22px; max-width: 900px; margin: 0 auto;
+    }
+    .panel, .side-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .panel { padding: clamp(23px, 4vw, 34px); }
+    .panel-head { padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 23px; }
+    h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.025em; }
+    .panel-head p, .side-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .field { margin: 19px 0 0; }
+    label.field-label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 7px; }
+    .optional { color: #89928d; font-weight: 450; }
+    input[type="text"], input[type="email"], textarea {
+      display: block; width: 100%; min-height: 48px; padding: 12px 14px;
+      border: 1px solid #dfe4e0; border-radius: 10px; outline: none;
+      background: #fff; color: var(--ink); font-size: 14px;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    input:focus, textarea:focus {
+      border-color: var(--green); box-shadow: 0 0 0 3px rgba(24,61,53,.09);
+    }
+    input::placeholder, textarea::placeholder { color: #9aa29d; }
+    .hint { margin: 6px 0 0; color: #7b8580; font-size: 11px; }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 11px; margin: 23px 0 0;
+      padding: 14px; background: #f8faf8; border: 1px solid var(--line); border-radius: 11px;
+    }
+    .check-row input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--green); flex: 0 0 auto; }
+    .check-row label { font-size: 12px; color: #4d5852; line-height: 1.5; }
+    .actions { display: flex; align-items: center; gap: 14px; margin-top: 23px; }
+    .submit {
+      border: 0; border-radius: 10px; min-height: 48px; padding: 0 20px;
+      background: var(--green); color: #fff; font-size: 14px; font-weight: 650;
+      cursor: pointer; transition: background .15s ease, transform .15s ease;
+    }
+    .submit:hover { background: #214d42; }
+    .submit:active { transform: translateY(1px); }
+    .submit:focus-visible, a:focus-visible { outline: 3px solid rgba(244,119,53,.55); outline-offset: 3px; }
+    .cancel { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .cancel:hover { color: var(--green); }
+    .side { display: grid; gap: 14px; }
+    .side-card { padding: 21px; box-shadow: none; }
+    .side-card h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: -.01em; }
+    .side-card p { line-height: 1.65; }
+    .icon {
+      display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 15px;
+      border-radius: 10px; background: var(--soft); color: var(--green);
+    }
+    .icon svg { width: 18px; height: 18px; }
+    .warning { background: var(--danger-soft); border-color: #f5d8d4; }
+    .warning .icon { background: #ffe6e2; color: var(--danger); }
+    .warning h3 { color: #8f2018; }
+    .warning p { color: #79534f; }
+    .legal { max-width: 900px; margin: 22px auto 0; color: #818b85; font-size: 11px; line-height: 1.6; }
+    footer {
+      border-top: 1px solid var(--line); padding: 22px 0 30px;
+      color: #87918b; font-size: 11px;
+    }
+    footer .shell { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 30px, 600px); }
+      main { padding: 42px 0 55px; }
+      .content { grid-template-columns: 1fr; }
+      .side { grid-template-columns: 1fr 1fr; }
+      .top { height: 64px; }
+    }
+    @media (max-width: 480px) {
+      .side { grid-template-columns: 1fr; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .submit { width: 100%; }
+      .cancel { text-align: center; padding: 5px; }
+      .intro p { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top shell">
+    <a class="brand" href="/" aria-label="Bricoul — Accueil">
+      <img src="Assets/logo.png" alt="Bricoul">
+    </a>
+    <a class="top-link" href="/">Retour à Bricoul</a>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-mark"></span> Gestion du compte</div>
+      <h1>Demander la suppression<br>de votre compte</h1>
+      <p>
+        Nous sommes désolés de vous voir partir. Envoyez une demande de suppression
+        et nous vous contacterons pour vérifier qu’elle vient bien de vous.
+      </p>
+    </section>
+
+    <div class="content">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">Votre demande</h2>
+          <p>Renseignez les informations associées à votre compte Bricoul.</p>
+        </div>
+
+        <form action="/api/account-deletion" method="post">
+          <input type="hidden" name="request_type" value="account_deletion">
+
+          <div class="field">
+            <label class="field-label" for="full-name">Nom complet</label>
+            <input id="full-name" name="full_name" type="text" autocomplete="name"
+                   placeholder="Votre nom complet" required maxlength="120">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">Adresse e-mail du compte</label>
+            <input id="email" name="email" type="email" autocomplete="email"
+                   placeholder="nom@exemple.com" required maxlength="254">
+            <p class="hint">Utilisez l’adresse e-mail avec laquelle vous vous connectez à Bricoul.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="reason">Pourquoi souhaitez-vous supprimer votre compte ? <span class="optional">(facultatif)</span></label>
+            <textarea id="reason" name="reason" maxlength="1000"
+                      placeholder="Votre retour peut nous aider à améliorer Bricoul."></textarea>
+          </div>
+
+          <div class="check-row">
+            <input id="confirm" name="confirm_deletion" type="checkbox" value="yes" required>
+            <label for="confirm">
+              Je confirme demander la suppression de mon compte Bricoul et comprends que
+              je pourrai perdre l’accès à mon profil, mes demandes et aux fonctionnalités
+              associées, sous réserve des données qui doivent être conservées légalement.
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="submit" type="submit">Envoyer la demande</button>
+            <a class="cancel" href="/">Annuler</a>
+          </div>
+        </form>
+      </section>
+
+      <aside class="side" aria-label="Informations importantes">
+        <section class="side-card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v9l5 3"/><circle cx="12" cy="12" r="9"/>
+            </svg>
+          </div>
+          <h3>Que se passe-t-il ensuite ?</h3>
+          <p>Votre demande doit être vérifiée avant toute suppression. Bricoul vous contactera à l’adresse fournie pour confirmer votre identité.</p>
+        </section>
+
+        <section class="side-card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Vos données</h3>
+          <p>Les données personnelles seront supprimées ou anonymisées lorsque cela est possible, sauf conservation nécessaire pour respecter une obligation légale ou traiter un litige.</p>
+        </section>
+
+        <section class="side-card warning">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/><path d="m8 6 .7-2h6.6l.7 2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/>
+            </svg>
+          </div>
+          <h3>Action irréversible</h3>
+          <p>Après validation et exécution, la récupération de votre compte et de son contenu peut être impossible.</p>
+        </section>
+
+        <section class="side-card">
+          <h3>Besoin d’aide ?</h3>
+          <p>Pour toute question sur vos données ou cette demande, écrivez à <a href="mailto:privacy@votre-domaine.ma">privacy@votre-domaine.ma</a>.</p>
+        </section>
+      </aside>
+    </div>
+
+    <p class="legal">
+      La présente page permet de soumettre une demande. L’envoi du formulaire ne supprime pas
+      automatiquement le compte : l’identité doit être vérifiée et la demande traitée par Bricoul.
+      Consultez la <a href="/privacy-policy.html">Politique de confidentialité</a> pour en savoir plus.
+    </p>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <span>© 2026 Bricoul</span>
+      <span><a href="/privacy-policy.html">Confidentialité</a> · <a href="mailto:privacy@votre-domaine.ma">Contact</a></span>
+    </div>
+  </footer>
+</body>
+</html>
